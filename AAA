@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>版权知识科普 · 守护原创之光</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Noto Sans', 'Helvetica Neue', sans-serif;
+            color: #1a2c3e;
+            line-height: 1.4;
+            padding: 20px 16px 60px;
+        }
+
+        /* 主容器 */
+        .app-container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* 头部装饰 */
+        .hero {
+            background: linear-gradient(135deg, #1e3c4c 0%, #2b5c6f 100%);
+            border-radius: 2rem;
+            padding: 1.6rem 1.5rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "©";
+            font-size: 110px;
+            font-weight: 800;
+            position: absolute;
+            right: -10px;
+            bottom: -30px;
+            opacity: 0.1;
+            font-family: monospace;
+            pointer-events: none;
+        }
+
+        .hero-icon {
+            font-size: 3.2rem;
+            margin-bottom: 0.4rem;
+            display: inline-block;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(0px);
+            border-radius: 1.8rem;
+            padding: 1.4rem 1.2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 24px -8px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e3c4c;
+            border-left: 5px solid #3b8b9a;
+            padding-left: 14px;
+        }
+
+        .section-title span {
+            font-size: 1.5rem;
+        }
+
+        /* 科普网格 / 列表 */
+        .fact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .fact-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #f8fafc;
+            padding: 0.9rem 1rem;
+            border-radius: 1.2rem;
+            transition: all 0.2s;
+            border: 1px solid #e9edf2;
+        }
+
+        .fact-icon {
+            font-size: 1.8rem;
+            background: #eef3f7;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            flex-shrink: 0;
+        }
+
+        .fact-text h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: #0f2c3a;
+        }
+
+        .fact-text p {
+            font-size: 0.85rem;
+            color: #2c4b5e;
+            line-height: 1.4;
+        }
+
+        /* 问答区域 */
+        .quiz-item {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .quiz-question {
+            padding: 1rem 1.2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            background: #fefce8;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: #fbf9e6;
+            border-bottom: 1px solid #f0e9c0;
+        }
+
+        .quiz-question .q-mark {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #bf942a;
+        }
+
+        .quiz-answer {
+            padding: 0 1.2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.2s;
+            background: #ffffff;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            line-height: 1.5;
+            border-top: 0px solid #eee;
+        }
+
+        .quiz-item.active .quiz-answer {
+            max-height: 260px;
+            padding: 1rem 1.2rem 1.2rem;
+            border-top: 1px solid #f0e9c0;
+        }
+
+        .quiz-item.active .quiz-question {
+            background: #fef3c7;
+        }
+
+        /* 版权小贴士 */
+        .tip-badge {
+            background: #d9eef3;
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 0.5rem;
+            border-left: 6px solid #2b8b9b;
+        }
+
+        .tip-badge .tip-icon {
+            font-size: 1.7rem;
+        }
+
+        .tip-badge p {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #0b4455;
+        }
+
+        /* 知识测验交互反馈 */
+        .quiz-feedback {
+            margin-top: 0.8rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #2c6e7e;
+            background: #eef2f5;
+            display: inline-block;
+            width: 100%;
+            padding: 6px;
+            border-radius: 40px;
+        }
+
+        button {
+            background: #2b5c6f;
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        button:active {
+            transform: scale(0.97);
+            background: #1e4455;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6c8b9b;
+            margin-top: 2rem;
+            border-top: 1px solid #d4e0e8;
+            padding-top: 1.5rem;
+        }
+
+        .copyright-symbol {
+            font-family: monospace;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px 12px 50px;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .fact-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- 头部醒目区 -->
+    <div class="hero">
+        <div class="hero-icon">📚✨</div>
+        <h1>版权知识科普</h1>
+        <p>尊重原创 · 守护智慧的火种</p>
+        <div style="margin-top: 8px; font-size:0.75rem;">© 创作者权益 · 人人有责</div>
+    </div>
+
+    <!-- 什么是版权？核心定义 -->
+    <div class="card">
+        <div class="section-title">
+            <span>⚖️</span> 什么是版权？
+        </div>
+        <div class="fact-grid">
+            <div class="fact-item">
+                <div class="fact-icon">📖</div>
+                <div class="fact-text">
+                    <h3>版权即著作权</h3>
+                    <p>指文学、艺术和科学作品的创作者依法享有的专有权利，包括人身权和财产权。</p>
+                </div>
+            </div>
+            <div class="fact-item">
+                <div class="fact-icon">🛡️</div>
+                <div class="fact-text">
+                    <h3>自动保护原则</h3>
+                    <p>作品创作完成之日，即自动获得版权保护，无需登记。但登记可作为权利证明。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 版权涵盖哪些作品类型 -->
+    <div class="card">
+        <div class="section-title">
+            <span>🎨</span> 哪些作品受保护？
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;">
+            <span style="background:#eef2f5; padding:6px 12px; border-radius:40px; font-size:0.75rem;">📖 文字作品</span>
+            <span style="background:#eef2f5; padding:6px 12px; border-radius:40px; font-size:0.75rem;">🎵 音乐/戏剧</span>
+            <span style="background:#eef2f5; padding:6px 12px; border-radius:40px; font-size:0.75rem;">🖼️ 美术/摄影</span>
+            <span style="background:#eef2f5; padding:6px 12px; border-radius:40px; font-size:0.75rem;">🎬 视听作品</span>
+            <span style="background:#eef2f5; padding:6px 12px; border-radius:40px; font-size:0.75rem;">💻 软件/代码</span>
+            <span style="background:#eef2f5; padding:6px 12px; border-radius:40px; font-size:0.75rem;">🏛️ 建筑/设计图</span>
+        </div>
+        <div class="tip-badge" style="margin-top: 14px;">
+            <div class="tip-icon">💡</div>
+            <p><strong>你知道吗？</strong> 短视频、直播背景音乐、公众号文章、甚至表情包都有可能涉及版权问题。</p>
+        </div>
+    </div>
+
+    <!-- 版权核心权利 + 保护期限 -->
+    <div class="card">
+        <div class="section-title">
+            <span>🔑</span> 权利人有哪些权利？
+        </div>
+        <div class="fact-grid">
+            <div class="fact-item">
+                <div class="fact-icon">✍️</div>
+                <div class="fact-text"><h3>人身权</h3><p>署名权、修改权、保护作品完整权、发表权 (不可转让)</p></div>
+            </div>
+            <div class="fact-item">
+                <div class="fact-icon">💰</div>
+                <div class="fact-text"><h3>财产权</h3><p>复制权、发行权、出租权、展览权、表演权、信息网络传播权等</p></div>
+            </div>
+        </div>
+        <div class="tip-badge" style="background:#e9f2e6;">
+            <div class="tip-icon">⏳</div>
+            <p><strong>保护期限：</strong> 自然人作品，财产权保护期为作者终生 + 死后70年（中国等多数国家）。法人作品首次发表后50年。</p>
+        </div>
+    </div>
+
+    <!-- 互动问答区 折叠式Q&A 增加知识测验感 -->
+    <div class="card">
+        <div class="section-title">
+            <span>🧠</span> 版权常识小测验
+        </div>
+        <div id="quizContainer">
+            <!-- 动态渲染quiz，但为了方便直接写静态结构，利用JS控制展开/收缩以及简单反馈，兼顾交互 -->
+        </div>
+        <div style="margin-top: 10px;">
+            <button id="checkQuizHintBtn">📌 查看答案提示 & 版权小贴士</button>
+            <div id="dynamicHint" class="quiz-feedback" style="margin-top: 12px; background:#f7f3e0;">
+                👆 点击问题即可查看答案，点击上方按钮获取额外提醒
+            </div>
+        </div>
+    </div>
+
+    <!-- 合理使用 + 侵权提醒 -->
+    <div class="card">
+        <div class="section-title">
+            <span>⚠️</span> 合理使用 vs 侵权红线
+        </div>
+        <div class="fact-item" style="background:#ffe8e0; border-color:#ffcfbc;">
+            <div class="fact-icon">🚫</div>
+            <div class="fact-text">
+                <h3>这些行为可能侵权</h3>
+                <p>▪ 未经许可转载他人文章/图片<br>▪ 盗版影视/音乐资源分享<br>▪ 盗用网图商业使用<br>▪ 抄袭/洗稿</p>
+            </div>
+        </div>
+        <div class="fact-item" style="background:#e2f3e6;">
+            <div class="fact-icon">✅</div>
+            <div class="fact-text">
+                <h3>合理使用的常见情形</h3>
+                <p>个人学习研究、适当引用、新闻报道、教学科研少量复制等，但需指明作者姓名、作品名称。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 如何保护自己的版权 -->
+    <div class="card">
+        <div class="section-title">
+            <span>🛡️</span> 创作者如何保护版权？
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="font-size:1.3rem;">✔️</span> 保留创作底稿、原始文件、时间戳</div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="font-size:1.3rem;">✔️</span> 进行著作权自愿登记（版权局或第三方平台）</div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="font-size:1.3rem;">✔️</span> 发表时署名并标注“版权所有”</div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="font-size:1.3rem;">✔️</span> 遭遇侵权时取证并采取法律措施/平台投诉</div>
+        </div>
+        <div class="tip-badge" style="margin-top: 14px; background:#dfeef3;">
+            <div class="tip-icon">⚡</div>
+            <p>数字时代，区块链存证、时间戳等电子证据也具备法律效力，及时维权！</p>
+        </div>
+    </div>
+
+    <footer>
+        <span class="copyright-symbol">©</span> 版权科普 · 共享知识 尊重原创<br>
+        内容仅供公益科普，鼓励创新与保护智慧结晶
+    </footer>
+</div>
+
+<script>
+    // 构建问答列表数据 (折叠交互 + 额外提示按钮可展示摘要)
+    const quizData = [
+        {
+            question: "📌 在朋友圈转载别人的摄影作品，未注明出处，算侵权吗？",
+            answer: "很可能构成侵权。即使未商用，未经许可的公开传播（信息网络传播权）仍可能侵权。注明出处不能完全替代授权，除非属于合理使用范畴。"
+        },
+        {
+            question: "🎨 使用网上“无版权”图片就绝对安全吗？",
+            answer: "不一定。很多标榜“免费”的图片网站可能存在版权瑕疵。建议使用CC0协议或知名免版权图库（如Unsplash、Pixabay），且仍需确认授权条款。"
+        },
+        {
+            question: "🎬 制作短视频使用15秒背景音乐，需要授权吗？",
+            answer: "通常需要授权。即便片段短，仍涉及音乐作品的表演权/复制权。除非属于平台已购买版权的音乐库或获得许可。"
+        },
+        {
+            question: "💻 程序员开发软件，代码版权属于公司还是个人？",
+            answer: "职务作品：利用单位资源创作且属于职责范围，版权归公司所有，作者仅享有署名权。非职务软件则归个人。"
+        },
+        {
+            question: "📖 为评论文章适当引用他人作品段落，会侵权吗？",
+            answer: "属于合理使用范畴，但需满足：引用目的为介绍/评论，比例适当，且指明原作者姓名及作品名称，不得影响原作品正常使用。"
+        }
+    ];
+
+    // 动态渲染quiz区域 (确保交互统一)
+    const quizContainer = document.getElementById('quizContainer');
+    function buildQuiz() {
+        let html = '';
+        quizData.forEach((item, idx) => {
+            html += `
+                <div class="quiz-item" data-idx="${idx}">
+                    <div class="quiz-question">
+                        <span class="q-mark">❓ ${item.question}</span>
+                        <span style="font-size:1.2rem;">▼</span>
+                    </div>
+                    <div class="quiz-answer">
+                        ${item.answer}
+                    </div>
+                </div>
+            `;
+        });
+        quizContainer.innerHTML = html;
+
+        // 绑定点击事件 (折叠展开)
+        const quizItems = document.querySelectorAll('.quiz-item');
+        quizItems.forEach(item => {
+            const questionDiv = item.querySelector('.quiz-question');
+            questionDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // 切换 active 类
+                const isActive = item.classList.contains('active');
+                // 可选：关闭其他所有打开项，提升体验 (类似手风琴)
+                quizItems.forEach(other => {
+                    if (other !== item && other.classList.contains('active')) {
+                        other.classList.remove('active');
+                    }
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        });
+    }
+
+    // 添加一个额外提示功能：随机或展示所有答案的汇总提示，加强科普
+    const hintButton = document.getElementById('checkQuizHintBtn');
+    const dynamicHintDiv = document.getElementById('dynamicHint');
+    
+    function showGeneralHint() {
+        // 随机展示一条重要的版权小贴士 + 综合提醒
+        const tipsList = [
+            "💡 小贴士：任何人都可以免费登记版权吗？中国版权保护中心可自愿登记，费用不高，作为确权证据。",
+            "🔍 注意：AI生成内容是否拥有版权？目前各国司法实践不一，但独创性是人类创作的仍受保护。",
+            "📢 维权方式：发现被侵权可发函要求删除，平台投诉，严重时诉讼并主张赔偿。",
+            "⚖️ 盗版损失：法定赔偿额最高500万元人民币（根据著作权法）。",
+            "🎓 教学用途：课堂少量使用他人作品属于合理使用，但网络课程传播需谨慎。",
+            "🌐 国际保护：《伯尔尼公约》成员国作品自动相互保护。"
+        ];
+        const randomTip = tipsList[Math.floor(Math.random() * tipsList.length)];
+        // 同时加一条关于问答的友好提醒
+        dynamicHintDiv.innerHTML = `✨ ${randomTip}<br><span style="font-size:0.7rem;">🔔 点击任一题目可以展开查看详细解答！</span>`;
+        dynamicHintDiv.style.background = "#fcf4dd";
+        dynamicHintDiv.style.padding = "8px 10px";
+        setTimeout(() => {
+            // 三秒后不重置，但保留点击后不消失可，但为体验可让提示长时间停留，不重置也可
+        }, 100);
+    }
+
+    // 增加额外动画/初始展开第一个问答做示范(让用户知道可点击)
+    function initDemoOpenFirst() {
+        // 温和地展开第一个问题作为引导（不影响用户后续手动关闭）
+        const firstItem = document.querySelector('.quiz-item');
+        if (firstItem && !firstItem.classList.contains('active')) {
+            firstItem.classList.add('active');
+        }
+        // 设置初始提示
+        dynamicHintDiv.innerHTML = "💡 点击任意问题卡片即可查看答案详解！点击上方按钮获取更多版权冷知识 📘";
+    }
+
+    // 添加事件监听 额外版权小贴士
+    if (hintButton) {
+        hintButton.addEventListener('click', showGeneralHint);
+    }
+
+    // 调用构建与初始化
+    buildQuiz();
+    // 确保DOM完全加载后执行初始展开（但动态生成后需微延迟）
+    setTimeout(() => {
+        initDemoOpenFirst();
+    }, 100);
+
+    // 优化移动端点击区域: 防止快速点击造成视觉异常，无额外副作用
+    // 同时附加版权声明提示
+    console.log("版权科普H5已加载 — 尊重知识，保护创新");
+</script>
+</body>
+</html>
